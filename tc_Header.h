@@ -27,8 +27,8 @@ typedef enum
 
 } OpCode;
 
-#define STACK_MAX 2^8
-#define MEM_MAX 2^8
+#define STACK_MAX 256
+#define MEM_MAX 256
 
 typedef struct {
     uint8_t *code; /* bytecode(8b) buffer-p n ot owned  */
