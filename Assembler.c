@@ -213,7 +213,17 @@ int assemble(const char *source, uint8_t **out_code, size_t *out_len) {
                             if (is_int_literal(tok2)) {
                                 value = (int32_t)strtol(tok2, NULL, 10);
                             } else {
-                                value = var_slot(&sym, tok2);
+                                Var *v = find_var(&sym, tok2);
+
+                                if (!v) {
+                                    fprintf(stderr, "line %d: undefined variable '%s'\n", lineno, tok2);
+                                    free(src_copy);
+                                    free(bb.data);
+                                    symtab_free(&sym);
+                                    return 1;
+
+                                }
+                                value = (int32_t)v->slot;
                             }
                         } else { /* OP_PUSH */
                             if (!is_int_literal(tok2)) {
