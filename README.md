@@ -36,3 +36,59 @@ OpCode:             Mnemonics:          Operand Format:         Purpose:
 0x0D                jmp                 addr32                  Sets ip = addr32
 0x0E                jz                  addr32                  Pops top of stack; sets ip = addr32 if value is 0
 0x0F                pr                                          Pops top of stack and prints to *stdout* with a newline.
+
+Build Instructions^^^^
+
+.Prerequisites
+-----C99-compliant compiler (gcc, clang, or MSVC cl)
+
+
+Compilation:
+On GCC / Clang (Linux / macOS / Windows MinGW):
+
+Bash:
+gcc -Wall -Wextra -std=c99 Main.C Assembler.c VM.c Complier.c -o tinyvm
+
+On MSVC (Developer Command Prompt):
+using dos:
+cl /W3 Main.C Assembler.c VM.c Complier.c /Fe:tinyvm.exe
+
+
+Usage & CLI Reference
+
+TinyVM - a stack-based virtual machine and toolchain
+
+Usage:
+  tinyvm run <file.vbc>                 Execute a bytecode file
+  tinyvm asm <file.vasm> [-o out.vbc]    Assemble asm text to bytecode
+  tinyvm compile <file.lyra> [-o out.vbc][-S] Compile Lyra source to bytecode
+                                      (-S prints intermediate assembly and stops)
+  tinyvm disasm <file.vbc>               Disassemble a bytecode file
+
+High-Level Lyra Source (factorial.lyra)
+"
+var n = 5;
+var result = 1;
+
+while (n > 0) {
+    result = result * n;
+    n = n - 1;
+}
+
+print result;
+
+"
+
+
+2. View Generated Assembly (-S)
+on Bash:
+./tinyvm compile factorial.lyra -S
+3. Compile to Bytecode and Execute
+Bash:
+./tinyvm compile factorial.lyra -o factorial.vbc
+./tinyvm run factorial.vbc
+
+
+Expected Output in Plaintext:
+
+120
