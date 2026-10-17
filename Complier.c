@@ -7,7 +7,7 @@
 #include "compiler.h"
 
 /* ============================================================
- * Lyra (similar to C lowkey simple like python)
+ * Lyra (like C lowkey simple like python)
  *
  *   var x = 1 + 2 * 3;
  *   x = x + 1;

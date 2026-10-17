@@ -65,3 +65,4 @@ VMer vm_run(VM *vm);
 const char *vm_strer(VMer e);
 void vm_dism(const uint8_t *code, size_t len);
 #endif 
+

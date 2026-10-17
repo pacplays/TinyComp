@@ -1,4 +1,10 @@
+
 #define _POSIX_C_SOURCE 200809L
+
+#ifdef _MSC_VER
+#define strtok_r strtok_s
+#define strdup _strdup
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>

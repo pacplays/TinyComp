@@ -35,21 +35,21 @@ const char *vm_strer(VMer e){
         case VM_OK:
             return "ok";
         case VM_ER_SO:
-            return "stack overflow.";
+            return "ER 0A:stack overflow.";
         case VM_ER_SU:
-            return "stack underflow.";
+            return "ER 0B:stack underflow.";
         case VM_ER_DIVZ:
-            return "division by zero";
+            return "ER 0C:division by zero";
         case VM_ER_OPCODE:
-            return "unknown opcode";
+            return "ER 0D:unknown opcode";
         case VM_ER_JMP:
-            return "jump target out of range.";
+            return "ER 0E:jump target out of range.";
         case VM_ER_MEM:
-            return "mem slot out of range.";
+            return "ER 0F:mem slot out of range.";
         case VM_ER_TRUNC:
-            return "truncated inst;missing operand";
+            return "ER 10:truncated instruction;missing operand";
         }
-        return "unknown error encountered";
+        return "ERFF:unknown error encountered";
 }
 
 
@@ -209,4 +209,5 @@ void vm_dism(const uint8_t *code, size_t len){
             printf("%6zu: %-5s\n", ip, opcode_names[op]);
             ip += 1;
         }
-    }
+    }}
+
