@@ -193,7 +193,7 @@ int assemble(const char *source, uint8_t **out_code, size_t *out_len) {
             if (*s) {
                 size_t slen = strlen(s);
                 if (s[slen - 1] == ':') {
-                    /* label declaration*/
+                    /* keep empty for label*/
                 } else {
                     char *tok1 = NULL, *tok2 = NULL;
                     int ntok = split_tokens(s, &tok1, &tok2);
