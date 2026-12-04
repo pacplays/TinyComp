@@ -7,7 +7,7 @@
 #include "compiler.h"
 
 /* ============================================================
- * Lyra (like C lowkey simple like python)
+ * Lyra (like C but simple like python)
  *
  *   var x = 1 + 2 * 3;
  *   x = x + 1;
@@ -121,7 +121,6 @@ static TokBuf lex(const char *src) {
     return tb;
 }
 
-/* ---------------------------- Parser / Codegen ---------------------------- */
 
 typedef struct {
     char *data;
